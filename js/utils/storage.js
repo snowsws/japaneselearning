@@ -2,6 +2,7 @@ const STORAGE_KEY = 'nihongo_tabi_state_v1';
 
 const DEFAULT_STATE = {
   learnedKana: [],       // array of romaji/id keys e.g. "a", "ka"
+  completedGrammar: [],  // array of grammar lesson IDs e.g. "g-01"
   mistakes: {},          // { [kanaId]: count }
   favorites: [],         // array of travel phrase IDs
   streak: 0,
@@ -91,6 +92,21 @@ export function toggleFavoritePhrase(state, phraseId) {
     state.favorites.splice(idx, 1);
   } else {
     state.favorites.push(phraseId);
+  }
+  saveState(state);
+  return idx < 0;
+}
+
+export function toggleCompletedGrammar(state, lessonId) {
+  if (!Array.isArray(state.completedGrammar)) {
+    state.completedGrammar = [];
+  }
+  const idx = state.completedGrammar.indexOf(lessonId);
+  if (idx >= 0) {
+    state.completedGrammar.splice(idx, 1);
+  } else {
+    state.completedGrammar.push(lessonId);
+    recordActivity(state, 1);
   }
   saveState(state);
   return idx < 0;

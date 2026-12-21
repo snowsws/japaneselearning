@@ -938,6 +938,148 @@ button {
   border-radius: 12px;
 }
 
+/* Grammar Classroom */
+.grammar-stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grammar-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grammar-lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: all 0.16s ease;
+}
+
+.grammar-lesson-row:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.grammar-lesson-row.done {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.grammar-lesson-row.next-up {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.lesson-day-badge {
+  min-width: 54px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.lesson-day-badge.done {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+  font-size: 15px;
+}
+
+.lesson-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lesson-row-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.next-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.grammar-formula-box {
+  background: var(--primary-soft);
+  border: 1px solid rgba(43, 76, 126, 0.22);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.grammar-formula-text {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.grammar-points {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.grammar-tip-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--warning-soft);
+  font-size: 14px;
+}
+
+.grammar-example-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -1006,7 +1148,7 @@ button {
 
   .bottom-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     bottom: 0;
     left: 0;

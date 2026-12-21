@@ -1,8 +1,10 @@
 import { ALL_SEION } from './data/kana.js';
+import { GRAMMAR_LESSONS } from './data/grammar.js';
 import { TRAVEL_PHRASES } from './data/travel.js';
 import { loadState, saveState } from './utils/storage.js';
 import { speakJapanese } from './utils/speech.js';
 import { renderKanaView, openKanaModal } from './components/kanaView.js';
+import { renderGrammarView, openGrammarLesson } from './components/grammarView.js';
 import { renderQuizView } from './components/quizView.js';
 import { renderTravelView, setTravelTab } from './components/travelView.js';
 
@@ -142,6 +144,8 @@ const app = {
       this.renderHome(main);
     } else if (this.currentView === 'kana') {
       renderKanaView(main, this);
+    } else if (this.currentView === 'grammar') {
+      renderGrammarView(main, this);
     } else if (this.currentView === 'quiz') {
       renderQuizView(main, this);
     } else if (this.currentView === 'travel') {
@@ -160,6 +164,12 @@ const app = {
 
     // Pick a daily travel phrase based on day of month
     const dailyPhrase = TRAVEL_PHRASES[new Date().getDate() % TRAVEL_PHRASES.length];
+
+    // Grammar progress & next recommended lesson
+    const completedGrammar = this.state.completedGrammar || [];
+    const nextGrammar =
+      GRAMMAR_LESSONS.find((l) => !completedGrammar.includes(l.id)) || GRAMMAR_LESSONS[0];
+    const grammarPct = Math.round((completedGrammar.length / GRAMMAR_LESSONS.length) * 100);
 
     container.innerHTML = `
       <div class="page-header">
@@ -211,6 +221,22 @@ const app = {
 
       <section class="card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px">
+            <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px">
+              📖 今日文法 1 課（第 ${nextGrammar.day} / ${GRAMMAR_LESSONS.length} 課 · 已完成 ${grammarPct}%）
+            </div>
+            <div class="jp" style="font-size:19px;font-weight:700">${nextGrammar.title}</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:3px">${nextGrammar.summary}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-primary btn-sm" id="startDailyGrammarBtn">開始呢課 →</button>
+            <button class="btn btn-outline btn-sm" id="goGrammarBtn">全部課程</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
           <div>
             <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">✈️ 今日旅行必學一句</div>
             <div style="font-size:16px;font-weight:700">${dailyPhrase.yue}</div>
@@ -237,6 +263,14 @@ const app = {
     `;
 
     container.querySelector('#goKanaBtn').addEventListener('click', () => this.navigate('kana'));
+    container.querySelector('#goGrammarBtn').addEventListener('click', () => {
+      openGrammarLesson(null);
+      this.navigate('grammar');
+    });
+    container.querySelector('#startDailyGrammarBtn').addEventListener('click', () => {
+      openGrammarLesson(nextGrammar.id);
+      this.navigate('grammar');
+    });
     container.querySelector('#goTravelBtn').addEventListener('click', () => this.navigate('travel'));
     container.querySelector('#quickQuizCard').addEventListener('click', () => this.navigate('quiz'));
     container.querySelector('#quickSignsCard').addEventListener('click', () => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nihongo-tabi-v1';
+const CACHE_NAME = 'nihongo-tabi-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -7,10 +7,12 @@ const ASSETS = [
   './css/styles.css',
   './js/app.js',
   './js/data/kana.js',
+  './js/data/grammar.js',
   './js/data/travel.js',
   './js/utils/speech.js',
   './js/utils/storage.js',
   './js/components/kanaView.js',
+  './js/components/grammarView.js',
   './js/components/quizView.js',
   './js/components/travelView.js'
 ];
